@@ -229,6 +229,11 @@ export type Property = {
     manyToManyPropertyId?: string;
     textTransform?: 'titleCase' | 'upperCase' | 'lowerCase' | 'sentenceCase';
     protection?: PropertyProtection;
+    /**
+     * A basic Handlebars formula that gives this property's value when a property it references changes. A value
+     * written to the property wins over the formula. Send `null` to remove it.
+     */
+    defaultFormula?: string;
 };
 
 export type PropertyProtection = {
