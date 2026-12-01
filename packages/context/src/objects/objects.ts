@@ -109,7 +109,7 @@ export type PanelViewColumns = {
     visibility?: VisibilityConfiguration | JsonLogic;
 };
 
-export type PanelViewEntry = ReadonlyField | PanelViewSections | PanelViewColumns | Content;
+export type PanelViewEntry = ReadonlyField | PanelViewSections | PanelViewColumns | Content | Alert;
 
 export type PanelViewLayout = {
     entries: PanelViewEntry[];
@@ -216,6 +216,7 @@ export type Property = {
     description?: string;
     type: PropertyType;
     enum?: string[];
+    enumOptions?: EnumOption[] | null;
     strictlyTrue?: boolean;
     nonStrictEnum?: boolean;
     objectId?: string;
@@ -229,6 +230,13 @@ export type Property = {
     manyToManyPropertyId?: string;
     textTransform?: 'titleCase' | 'upperCase' | 'lowerCase' | 'sentenceCase';
     protection?: PropertyProtection;
+};
+
+export type EnumOptionTone = 'critical' | 'warning' | 'success' | 'info' | 'neutral';
+
+export type EnumOption = {
+    value: string;
+    tone?: EnumOptionTone | null;
 };
 
 export type PropertyProtection = {
@@ -253,6 +261,7 @@ export type InputParameter = {
     type: PropertyType;
     required?: boolean;
     enum?: string[];
+    enumOptions?: EnumOption[] | null;
     strictlyTrue?: boolean;
     nonStrictEnum?: boolean;
     validation?: ParameterValidation;
@@ -399,6 +408,19 @@ export type Content = {
     visibility?: VisibilityConfiguration | JsonLogic;
 };
 
+export type Alert = {
+    type: 'alert';
+    title: string;
+    content?: string;
+    severity: 'critical' | 'warning' | 'info' | 'success';
+    /**
+     * A filter the form's values, or in a panel layout the instance, must match for the alert to show.
+     * With no criteria, the alert always shows.
+     */
+    criteria?: Record<string, unknown>;
+    visibility?: VisibilityConfiguration | JsonLogic;
+};
+
 export type Column = {
     width: number;
     entries?: FormEntry[];
@@ -448,6 +470,7 @@ export type FormEntry =
     | Sections
     | Columns
     | Content
+    | Alert
     | FormletReference;
 
 export type Form = {
