@@ -109,7 +109,7 @@ export type PanelViewColumns = {
     visibility?: VisibilityConfiguration | JsonLogic;
 };
 
-export type PanelViewEntry = ReadonlyField | PanelViewSections | PanelViewColumns | Content;
+export type PanelViewEntry = ReadonlyField | PanelViewSections | PanelViewColumns | Content | Alert;
 
 export type PanelViewLayout = {
     entries: PanelViewEntry[];
@@ -216,6 +216,7 @@ export type Property = {
     description?: string;
     type: PropertyType;
     enum?: string[];
+    enumOptions?: EnumOption[] | null;
     strictlyTrue?: boolean;
     nonStrictEnum?: boolean;
     objectId?: string;
@@ -230,6 +231,13 @@ export type Property = {
     textTransform?: 'titleCase' | 'upperCase' | 'lowerCase' | 'sentenceCase';
     protection?: PropertyProtection;
     defaultFormula?: string;
+};
+
+export type EnumOptionTone = 'critical' | 'warning' | 'success' | 'info' | 'neutral';
+
+export type EnumOption = {
+    value: string;
+    tone?: EnumOptionTone | null;
 };
 
 export type PropertyProtection = {
@@ -254,6 +262,7 @@ export type InputParameter = {
     type: PropertyType;
     required?: boolean;
     enum?: string[];
+    enumOptions?: EnumOption[] | null;
     strictlyTrue?: boolean;
     nonStrictEnum?: boolean;
     validation?: ParameterValidation;
@@ -400,6 +409,14 @@ export type Content = {
     visibility?: VisibilityConfiguration | JsonLogic;
 };
 
+export type Alert = {
+    type: 'alert';
+    title: string;
+    content?: string;
+    severity: 'critical' | 'warning' | 'info' | 'success';
+    visibility?: VisibilityConfiguration | JsonLogic;
+};
+
 export type Column = {
     width: number;
     entries?: FormEntry[];
@@ -449,6 +466,7 @@ export type FormEntry =
     | Sections
     | Columns
     | Content
+    | Alert
     | FormletReference;
 
 export type Form = {
