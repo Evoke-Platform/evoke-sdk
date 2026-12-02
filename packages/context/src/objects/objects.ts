@@ -413,11 +413,6 @@ export type Alert = {
     title: string;
     content?: string;
     severity: 'critical' | 'warning' | 'info' | 'success';
-    /**
-     * A filter the form's values, or in a panel layout the instance, must match for the alert to show.
-     * With no criteria, the alert always shows.
-     */
-    criteria?: Record<string, unknown>;
     visibility?: VisibilityConfiguration | JsonLogic;
 };
 
