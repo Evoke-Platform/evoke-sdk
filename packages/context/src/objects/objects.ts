@@ -229,6 +229,7 @@ export type Property = {
     manyToManyPropertyId?: string;
     textTransform?: 'titleCase' | 'upperCase' | 'lowerCase' | 'sentenceCase';
     protection?: PropertyProtection;
+    defaultFormula?: string;
 };
 
 export type PropertyProtection = {
