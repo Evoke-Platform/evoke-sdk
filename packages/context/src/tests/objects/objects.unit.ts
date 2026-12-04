@@ -5,7 +5,14 @@ import chai, { expect } from 'chai';
 import dirtyChai from 'dirty-chai';
 import sinon, { SinonStub } from 'sinon';
 import { ApiServices } from '../../api/index.js';
-import { ObjWithRoot, ObjectStore } from '../../objects/index.js';
+import {
+    ARRAY_ITEM_TYPES,
+    InputParameter,
+    ListValidation,
+    ObjWithRoot,
+    ObjectStore,
+    Property,
+} from '../../objects/index.js';
 import { assertionCallback } from '../helpers.js';
 
 chai.use(dirtyChai);
@@ -177,5 +184,38 @@ describe('ObjectStore', () => {
             await objectStore.get();
             expect(stub.callCount).to.equal(2);
         });
+    });
+});
+
+describe('ARRAY_ITEM_TYPES', () => {
+    it('lists the item types an array property can hold', () => {
+        expect(ARRAY_ITEM_TYPES).to.eql([
+            'boolean',
+            'date',
+            'date-time',
+            'integer',
+            'number',
+            'string',
+            'time',
+            'user',
+        ]);
+    });
+});
+
+describe('list properties and parameters', () => {
+    it('take an item type, item rules and item counts', () => {
+        const validation: ListValidation = { minItems: 1, maxItems: 3, errorMessage: 'Pick up to 3 inspectors' };
+        const property: Property = {
+            id: 'scores',
+            name: 'Scores',
+            type: 'array',
+            itemType: 'integer',
+            itemValidation: { minimum: 0, maximum: 100 },
+            validation,
+        };
+        const parameter: InputParameter = { id: 'inspectors', type: 'array', itemType: 'user', validation };
+
+        expect(property.validation).to.eql(validation);
+        expect(parameter.itemType).to.equal('user');
     });
 });

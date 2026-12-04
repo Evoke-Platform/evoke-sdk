@@ -164,6 +164,20 @@ export const PROPERTY_TYPES = Object.freeze([
 
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
 
+/** Item types an `array` property or parameter can hold. Matches Cedar's allowed item types. */
+export const ARRAY_ITEM_TYPES = Object.freeze([
+    'boolean',
+    'date',
+    'date-time',
+    'integer',
+    'number',
+    'string',
+    'time',
+    'user',
+] as const);
+
+export type ArrayItemType = (typeof ARRAY_ITEM_TYPES)[number];
+
 export type NumericValidation = {
     errorMessage?: string;
     minimum?: number;
@@ -196,25 +210,38 @@ export type DocumentParameterValidation = DocumentValidation & {
     maxSizeInKB?: number; // in KB
 };
 
+/** Rules on a list itself: how many items it can hold. */
+export type ListValidation = {
+    errorMessage?: string;
+    maxItems?: number;
+    minItems?: number;
+};
+
 export type PropertyValidation =
     | StringValidation
     | NumericValidation
     | DateValidation
     | CriteriaValidation
-    | DocumentValidation;
+    | DocumentValidation
+    | ListValidation;
 
 export type ParameterValidation =
     | InputStringValidation
     | NumericValidation
     | DateValidation
     | CriteriaValidation
-    | DocumentParameterValidation;
+    | DocumentParameterValidation
+    | ListValidation;
 
 export type Property = {
     id: string;
     name: string;
     description?: string;
     type: PropertyType;
+    /** Type of each item when `type` is `array`. Missing means `string` (a Multi-Select). */
+    itemType?: ArrayItemType;
+    /** Rules each item follows, in the shape a single value of the item type takes in `validation`. */
+    itemValidation?: PropertyValidation;
     enum?: string[];
     strictlyTrue?: boolean;
     nonStrictEnum?: boolean;
@@ -251,6 +278,10 @@ export type InputParameter = {
     id: string;
     name?: string;
     type: PropertyType;
+    /** Type of each item when `type` is `array`. Missing means `string` (a Multi-Select). */
+    itemType?: ArrayItemType;
+    /** Rules each item follows, in the shape a single value of the item type takes in `validation`. */
+    itemValidation?: ParameterValidation;
     required?: boolean;
     enum?: string[];
     strictlyTrue?: boolean;
