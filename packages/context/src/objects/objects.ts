@@ -164,7 +164,7 @@ export const PROPERTY_TYPES = Object.freeze([
 
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
 
-/** Item types an `array` property or parameter can hold. Matches Cedar's allowed item types. */
+/** Item types an `array` property or parameter can hold. */
 export const ARRAY_ITEM_TYPES = Object.freeze([
     'boolean',
     'date',
@@ -238,7 +238,7 @@ export type Property = {
     name: string;
     description?: string;
     type: PropertyType;
-    /** Type of each item when `type` is `array`. Missing means `string` (a Multi-Select). */
+    /** Type of each item when `type` is `array`. Missing means `string`. */
     itemType?: ArrayItemType;
     /** Rules each item follows, in the shape a single value of the item type takes in `validation`. */
     itemValidation?: PropertyValidation;
@@ -278,7 +278,7 @@ export type InputParameter = {
     id: string;
     name?: string;
     type: PropertyType;
-    /** Type of each item when `type` is `array`. Missing means `string` (a Multi-Select). */
+    /** Type of each item when `type` is `array`. Missing means `string`. */
     itemType?: ArrayItemType;
     /** Rules each item follows, in the shape a single value of the item type takes in `validation`. */
     itemValidation?: ParameterValidation;
