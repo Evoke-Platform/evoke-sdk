@@ -19,6 +19,7 @@ available and no further installation is necessary.
 -   [REST API Calls](#rest-api-calls)
 -   [Authentication Context](#authentication-context)
 -   [Notifications](#notifications)
+-   [Tenant Time Zone](#tenant-time-zone)
 
 ### Working With Objects
 
@@ -451,6 +452,29 @@ const callback = (instanceIds: InstanceChange[]) => {
 instanceChanges.subscribe('myObjectId', callback);
 
 instanceChanges.unsubscribe('myObjectId', callback);
+```
+
+### Tenant Time Zone
+
+-   [useTenantTimeZone](#usetenanttimezone)
+
+#### `useTenantTimeZone()`
+
+Hook for use in a functional component. Loads the tenant's time zone once per page and re-renders the component when
+it arrives. If the tenant has no valid time zone or the request fails, the time zone is UTC.
+
+-   Returns an object with:
+    -   `timeZone` _[string | undefined]_
+        -   The tenant's IANA time zone, such as `America/New_York`. `undefined` until it loads.
+    -   `getTenantNow` _[function]_
+        -   Returns the current moment in the tenant's time zone as an ISO string to the second, with the tenant's
+            offset. Returns `undefined` until the time zone loads.
+
+```javascript
+const { getTenantNow } = useTenantTimeZone();
+
+const now = getTenantNow(); // '2000-01-01T08:01:00-05:00', or undefined until the time zone loads
+const today = now?.slice(0, 10); // '2000-01-01'
 ```
 
 ## License
