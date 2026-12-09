@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useApiBaseUrl, useApiServices } from '../api/index.js';
 
-// A tenant without a time zone, or with one that can't be read, uses UTC, as the backend does.
+// A tenant without a valid time zone uses UTC.
 const defaultTimeZone = 'UTC';
 
 // One request and its result per API base URL, shared by every caller on the page.
@@ -47,6 +47,9 @@ function getNowInTimeZone(timeZone: string) {
     return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${offset}`;
 }
 
+/** Returns the current time in the tenant's time zone, or `undefined` until the time zone loads. */
+export type GetTenantNow = () => string | undefined;
+
 /**
  * Loads the tenant's time zone.
  *
@@ -84,7 +87,10 @@ export function useTenantTimeZone() {
         request.then(setTimeZone);
     }, [apiServices, baseUrl]);
 
-    const getTenantNow = useCallback(() => (timeZone ? getNowInTimeZone(timeZone) : undefined), [timeZone]);
+    const getTenantNow: GetTenantNow = useCallback(
+        () => (timeZone ? getNowInTimeZone(timeZone) : undefined),
+        [timeZone],
+    );
 
     return { timeZone, getTenantNow };
 }
